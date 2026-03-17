@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;800&family=Syne:wght@400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fun Neo-Brutalist Color Tokens */
+  --color-bg-primary: #F0F2FF; /* Soft lavender/blue background */
+  --color-bg-secondary: #FFFFFF;
+  --color-bg-tertiary: #E0E7FF;
+  
+  --color-brand-purple: #6366F1;
+  --color-brand-green: #22C55E;
+  --color-brand-yellow: #FACC15;
+  --color-brand-pink: #F472B6;
+  
+  --color-text-primary: #1E1B4B; /* Deep navy */
+  --color-text-secondary: #4338CA;
+  --color-text-tertiary: #6366F1;
+  
+  --color-border-main: #000000; /* Bold black borders */
+  
+  /* Shadow Tokens */
+  --shadow-neo: 4px 4px 0px 0px #000000;
+  --shadow-neo-hover: 2px 2px 0px 0px #000000;
+  --shadow-neo-lg: 8px 8px 0px 0px #000000;
+
+  /* Radius Tokens */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Animation Tokens */
+  --animate-wiggle: wiggle 0.3s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pop: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-sans antialiased;
+    background-image: radial-gradient(#6366F130 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+  }
+
+  /* Neo-Brutalist Component Defaults */
+  .neo-card {
+    @apply bg-white border-[3px] border-black rounded-xl shadow-neo transition-all duration-200;
+  }
+  .neo-card:hover {
+    @apply shadow-neo-lg -translate-x-[2px] -translate-y-[2px];
+  }
+
+  .neo-button {
+    @apply flex items-center justify-center gap-2 px-6 py-3 font-black border-[3px] border-black rounded-xl shadow-neo transition-all duration-150 active:shadow-none active:translate-x-[4px] active:translate-y-[4px] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-neo-lg;
+  }
+
+  .neo-input {
+    @apply w-full px-4 py-3 bg-white border-[3px] border-black rounded-lg outline-none focus:bg-indigo-50 transition-colors;
+  }
+
+  /* Typography Utilities */
+  h1 { @apply text-[32px] font-extrabold leading-tight tracking-tight; }
+  h2 { @apply text-[24px] font-bold leading-tight; }
+  
+  .text-label {
+    @apply text-[12px] font-black uppercase tracking-wider text-brand-purple;
+  }
+}
+
+@layer components {
+  .sidebar-nav-item {
+    @apply flex h-[44px] items-center gap-3 rounded-lg px-3 font-bold transition-all border-2 border-transparent;
+  }
+  .sidebar-nav-item:hover {
+    @apply bg-brand-purple/10 border-black;
+  }
+  .sidebar-nav-item.active {
+    @apply bg-brand-purple text-white border-black shadow-neo-hover -translate-x-[2px] -translate-y-[2px];
+  }
+}

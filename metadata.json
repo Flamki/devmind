@@ -1,0 +1,5 @@
+{
+  "name": "DevMind",
+  "description": "Your AI senior engineer for any codebase. Analyze GitHub repositories, chat with an AI that understands your architecture, and run evaluation suites to test its knowledge.",
+  "requestFramePermissions": []
+}
